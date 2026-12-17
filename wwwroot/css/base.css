@@ -1,0 +1,84 @@
+:root {
+    --green: #5a7350;
+    --green-dark: #1f2b1c;
+    --mint: #cfe5c8;
+    --bg: #f7f7f7;
+    --text: #1d1d1d;
+    --radius: 28px;
+    --font: "Montserrat", sans-serif;
+    --font-script: "Marck Script", cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font);
+    font-weight: 300;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1, h2, h3 {
+    font-weight: 500;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 0;
+    border-radius: 40px;
+    background: var(--mint);
+    color: var(--text);
+    font: inherit;
+    font-size: 22px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter 0.2s;
+}
+
+.btn:hover {
+    filter: brightness(0.93);
+}
+
+.btn--white {
+    background: #fff;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 30px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.pill:hover, .pill--accent {
+    background: var(--mint);
+}
