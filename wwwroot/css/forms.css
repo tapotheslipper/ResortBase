@@ -1,0 +1,30 @@
+.callback__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.callback__form input[type="text"], .callback__form input[type="tel"], .field input, .field select {
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 18px;
+}
+
+.check {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12pz;
+    text-align: left;
+}
+
+.field-error {
+    color: #ffb4b4;
+    font-size: 13px;
+}

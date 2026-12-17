@@ -55,23 +55,30 @@ dotnet run
     /launchSettings.json                   #
 /Views/
     /Home/
-        /Index.cshtml                      #
+        /_About.cshtml                     # частица "о нас"
+        /_Callback.cshtml                  # частица "обратная связь"
+        /_Hero.cshtml                      # частица "баннер"
+        /_HowToGet.cshtml                  # частица "как приехать"
+        /_Reviews.cshtml                   # частица "отзывы"
+        /_Services.cshtml                  # частица "услуги"
+        /Index.cshtml                      # страница "домашняя"
         /Privacy.cshtml                    #
     /Shared/
-        /_Layout.cshtml                    #
-        /_Layout.cshtml.css                #
-        /_ValidationScriptsPartial.cshtml  #
-        /Error.cshtml                      #
+        /_Footer.cshtml                    # частица "подвал" для корневого шаблона
+        /_Header.cshtml                    # частица "шапка" для корневого шаблона
+        /_Layout.cshtml                    # корневой шаблон
+        /Error.cshtml                      # страница "ошибка"
     /_ViewImports.cshtml                   #
     /_ViewStart.cshtml                     #
 /wwwroot/
     /css/
-        /site.css                          # стили
+        /base.css                          # стили общие
+        /forms.css                         # стили форм
+        /home.css                          # стили главной страницы
+        /layout.css                        # стили разметки
     /js/
-        /site.js                           # скрипты
-    /lib/                                  # библиотеки
     /favicon.ico                           # фавикон
-/appsettings.Development.json              #
+/appsettings.Example.json                  # пример настройек приложения
 /appsettings.json                          # настройки приложения
 /Program.cs                                # точка входа программы
 /readme.md                                 # readme

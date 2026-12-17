@@ -2,4 +2,14 @@
     ViewData["Title"] = "Главная";
     ViewData["HeaderOver"] = true;
 }
-<p style="padding:120px 20px">Каркас сайта</p>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true">
+}
+
+<partial name="_Hero">
+<partial name="_About">
+<partial name="_Services">
+<partial name="_Reviews">
+<partial name="_Callback">
+<partial name="_HowToGet">
