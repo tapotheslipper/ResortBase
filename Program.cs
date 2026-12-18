@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using ResortBase.Data;
+
 namespace ResortBase
 {
     public class Program
@@ -8,6 +11,8 @@ namespace ResortBase
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")).UseSeeding((context, _) => DbSeed.SeedDb((AppDbContext)context)));
 
             var app = builder.Build();
 

@@ -1,14 +1,16 @@
 @{
     var over = ViewData["HeaderOver"] is true;
 }
-<header class="header @(over ? "header--over" : "")">
-    <nav class="header__nav">
-        <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="about">О базе</a>
-        <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="services">Услуги</a>
-        <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="reviews">Отзывы</a>
-        <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="promotions">Акции</a>
-        <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="contacts">Контакты</a>
-        <span class="header__phone">+7 (999) 123 45-67</span>
-        <a class="pill pill--accent" href="#">Личный кабинет</a>
-    </nav>
-</header>
+<div class="header-anchor">
+    <header class="header @(over ? "header--over" : "")">
+        <nav class="header__nav">
+            <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="about">О базе</a>
+            <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="services">Услуги</a>
+            <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="reviews">Отзывы</a>
+            <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="promotions">Акции</a>
+            <a class="pill" asp-controller="Home" asp-action="Index" asp-fragment="contacts">Контакты</a>
+            <span class="header__phone">+7 (999) 123 45-67</span>
+            <a class="pill pill--accent" href="#">Личный кабинет</a>
+        </nav>
+    </header>
+</div>

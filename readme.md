@@ -49,7 +49,18 @@ dotnet run
 ```
 /Controllers/
     /HomeController.cs                     # домашний контроллер
+/Data/
+    /AppDbContext.cs                       # контекст базы данных
+    /DbSeed.cs                             # сидер базы данных
 /Models/
+    /Entities/
+        /Accomodation.cs                   # модель для таблицы "услуги"
+        /Booking.cs                        # модель для таблицы "записи"
+        /Callback.cs                       # модель для таблицы "обратная связь"
+        /Promotion.cs                      # модель для таблицы "акции"
+        /Review.cs                         # модель для таблицы "отзывы"
+        /Subscriber.cs                     # модель для таблицы "подписки"
+        /User.cs                           # модель для таблицы "пользователи"
     /ErrorViewModel.cs                     #
 /Properties/
     /launchSettings.json                   #
@@ -76,13 +87,16 @@ dotnet run
         /forms.css                         # стили форм
         /home.css                          # стили главной страницы
         /layout.css                        # стили разметки
+    /img/                                  # изображения на сайте
     /js/
     /favicon.ico                           # фавикон
+/.gitignore
 /appsettings.Example.json                  # пример настройек приложения
 /appsettings.json                          # настройки приложения
 /Program.cs                                # точка входа программы
-/readme.md                                 # readme
+/readme.md
 /ResortBase.csproj                         # файл проекта
+/ResortBase.db                             # база данных
 ```
 
 ## Используемые технологии

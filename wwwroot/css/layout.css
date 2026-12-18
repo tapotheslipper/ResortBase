@@ -1,12 +1,16 @@
+.header-anchor {
+    height: 0;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+}
+
 .header {
     background: var(--green-dark);
     padding: 14px 20px;
 }
 
 .header--over {
-    position: absolute;
-    inset: 0 0 auto 0;
-    z-index: 10;
     background: rgba(0, 0, 0, 0.55);
 }
 
