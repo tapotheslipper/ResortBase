@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ResortBase.Data;
+using ResortBase.Queries;
+using ResortBase.Services;
 
 namespace ResortBase
 {
@@ -7,19 +9,26 @@ namespace ResortBase
     {
         public static void Main(string[] args)
         {
-        var builder = WebApplication.CreateBuilder(args);
+            Console.CancelKeyPress += (_, _) => Environment.Exit(0);
+            
+            var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")).UseSeeding((context, _) => DbSeed.SeedDb((AppDbContext)context)));
 
+            builder.Services.AddScoped<IAccomodationQueries, AccomodationQueries>();
+            builder.Services.AddScoped<IReviewQueries, ReviewQueries>();
+            builder.Services.AddScoped<IAccomodationService, AccomodationService>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler("/error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
@@ -30,10 +39,7 @@ namespace ResortBase
             app.UseAuthorization();
 
             app.MapStaticAssets();
-            app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
-                .WithStaticAssets();
+            app.MapControllers().WithStaticAssets();
 
             app.Run();
         }

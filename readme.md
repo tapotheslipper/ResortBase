@@ -52,6 +52,7 @@ dotnet run
 /Data/
     /AppDbContext.cs                       # контекст базы данных
     /DbSeed.cs                             # сидер базы данных
+/Migrations/                               # миграции
 /Models/
     /Entities/
         /Accomodation.cs                   # модель для таблицы "услуги"
@@ -61,9 +62,23 @@ dotnet run
         /Review.cs                         # модель для таблицы "отзывы"
         /Subscriber.cs                     # модель для таблицы "подписки"
         /User.cs                           # модель для таблицы "пользователи"
-    /ErrorViewModel.cs                     #
+    /View/
+        /AccomodationCardViewModel.cs      # вид-модель "карточка услуги"
+        /ErrorViewModel.cs                 # вид-модель "ошибка"
+        /HomeViewModel.cs                  # вид-модель "домашняя страница"
+        /ReviewViewModel.cs                # вид-модель "отзыв"
 /Properties/
     /launchSettings.json                   #
+/Queries/
+    /AccomodationQueries.cs                # запросы к таблице "услуги"
+    /IAccomodationQueries.cs               # интерфейс запросов к таблице "услуги"
+    /IReviewQueries.cs                     # запросы к таблице "отзывы"
+    /ReviewQueries.cs                      # интерфейс запросов к таблице "отзывы"
+/Services/
+    /AccomodationService.cs                # сервис сущности "услуга"
+    /IAccomodationService.cs               # интерфейс сервиса сущности "услуга"
+    /IReviewService.cs                     # сервис сущности "отзыв"
+    /ReviewService.cs                      # интерфейс сервиса сущности "отзыв"
 /Views/
     /Home/
         /_About.cshtml                     # частица "о нас"
@@ -78,9 +93,10 @@ dotnet run
         /_Footer.cshtml                    # частица "подвал" для корневого шаблона
         /_Header.cshtml                    # частица "шапка" для корневого шаблона
         /_Layout.cshtml                    # корневой шаблон
+        /_LayoutSeparator.cshtml           # частица "свисающие листьями" для разделения секций и подвала
         /Error.cshtml                      # страница "ошибка"
-    /_ViewImports.cshtml                   #
-    /_ViewStart.cshtml                     #
+    /_ViewImports.cshtml                   # глобальные импорты
+    /_ViewStart.cshtml                     # указание на корневой шаблон
 /wwwroot/
     /css/
         /base.css                          # стили общие

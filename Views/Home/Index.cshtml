@@ -1,4 +1,6 @@
-﻿@{
+﻿@using ResortBase.Models.View
+@model HomeViewModel
+@{
     ViewData["Title"] = "Главная";
     ViewData["HeaderOver"] = true;
 }
@@ -8,8 +10,13 @@
 }
 
 <partial name="_Hero">
+<partial name="_LeavesSeparator">
 <partial name="_About">
-<partial name="_Services">
-<partial name="_Reviews">
+<partial name="_LeavesSeparator">
+<partial name="_Services" model="Model.Accomodations">
+<partial name="_LeavesSeparator">
+<partial name="_Reviews" model="Model.Reviews">
+<partial name="_LeavesSeparator">
 <partial name="_Callback">
+<partial name="_LeavesSeparator">
 <partial name="_HowToGet">

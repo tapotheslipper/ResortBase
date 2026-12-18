@@ -79,11 +79,11 @@
 .about__photos {
     display: flex;
     flex-direction: column;
-    width: 380px;
+    width: 280px;
 }
 
 .about__photos img {
-    width: 240px;
+    width: 180px;
     height: 230px;
     object-fit: cover;
     border-radius: var(--radius);

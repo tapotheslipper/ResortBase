@@ -1,17 +1,13 @@
+@model List<ResortBase.Models.View.ReviewViewModel>
 <section class="reviews" id="reviews">
     <h2 class="section-title reviews__title">Гости о нас</h2>
     <div class="reviews__list">
-        <article class="review">
-            <header><span class="review__quote">"</span> — Анна, апрель 2025</header>
-            <p>Ездили большой компанией на выходные. Снимали гостевой дом на 15 человек — всем хватило места, кухня удобная, есть всё, включая посуду и чай. Мангал прямо у дома, дрова бесплатно. Лес вокруг, тишина, только птицы. Отдельное спасибо за готовые наборы для шашлыков — приехали, а мясо уже замариновано. Вернёмся обязательно.</p>
-        </article>
-        <article class="review">
-            <header><span class="review__quote">"</span> — Михаил, март 2025</header>
-            <p>Мы с женой брали глэмпинг на двоих. Это необычно: палатка большая, кровать удобная, внутри тепло. Туалет и душ отдельно, но это не напрягало. Главное — вид на пруд с утра и полная тишина. Для тех, кто хочет отключиться от города — идеально.</p>
-        </article>
-        <article class="review">
-            <header><span class="review__quote">"</span> — Алла, январь 2025</header>
-            <p>Приезжали с двумя детьми (3 и 7 лет). Домик у леса — чистый, тёплый, есть кухня. Детская площадка рядом, дети пропадали там часами. Мы с мужем спокойно жарили шашлык в беседке. Рыбалка — удочки дали напрокат, сын поймал карася, счастью не было предела. Рекомендую для семей с детьми.</p>
-        </article>
+        @foreach (var r in Model)
+        {
+            <article class="review">
+                <header><span class="review__quote">"</span> — @r.Author, @r.DateText</header>
+                <p>@r.Text</p>
+            </article>
+        }
     </div>
 </section>

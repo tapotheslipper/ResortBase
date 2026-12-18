@@ -1,4 +1,4 @@
-namespace ResortBase.Models
+namespace ResortBase.Models.View
 {
     public class ErrorViewModel
     {
