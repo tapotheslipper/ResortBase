@@ -87,3 +87,7 @@
 .span--margins {
     margin: 6px 0;
 }
+
+@media (max-width: 768px) {
+    /* */
+}

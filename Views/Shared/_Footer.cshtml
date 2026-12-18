@@ -1,5 +1,30 @@
 <partial name="_LeavesSeparator">
-<footer class="footer">
+<footer class="footer" id="footer">
+    <form class="subscribe" asp-controller="Subscriber" asp-action="Create" method="post">
+        <h3 class="subscribe__title">Лесная гавань</h3>
+        <p>Раз в неделю — полезные письма со статьями о качественном отдыхе:</p>
+        <p>Лучшие локации, скидки и акции</p>
+        @if (TempData["SubscribeMessageError"] is string error)
+        {
+            <p class="field-error">@error</p>
+        }
+        @if (TempData["SubscribeMessageOk"] is string ok)
+        {
+            <p class="form-ok">@ok</p>
+        }
+        <div class="subscribe__input">
+            <input type="email" name="Email" placeholder="Введите адрес эл. почты">
+            <button class="btn btn--small" type="submit">&gt;</button>
+        </div>
+        <div class="subscribe__checks">
+            <label class="check">
+                <input type="checkbox" name="PersonalDataConsent" value="true"> Я согласен на обработку персональных данных
+            </label>
+            <label class="check">
+                <input type="checkbox" name="AdsConsent" value="true"> Я соглсен на получение рекламных материалов
+            </label>
+        </div>
+    </form>
     <div class="footer__inner">
         <div class="footer__col">
             <h4>Документация</h4>

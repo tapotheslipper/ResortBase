@@ -48,7 +48,9 @@ dotnet run
 
 ```
 /Controllers/
+    /CallbackController.cs                 # контроллер обратной связи
     /HomeController.cs                     # домашний контроллер
+    /SubscriberController.cs               # контроллер подписок
 /Data/
     /AppDbContext.cs                       # контекст базы данных
     /DbSeed.cs                             # сидер базы данных
@@ -64,21 +66,31 @@ dotnet run
         /User.cs                           # модель для таблицы "пользователи"
     /View/
         /AccomodationCardViewModel.cs      # вид-модель "карточка услуги"
+        /CallbackFormViewModel.cs          # вид-модель "обратная связь"
         /ErrorViewModel.cs                 # вид-модель "ошибка"
         /HomeViewModel.cs                  # вид-модель "домашняя страница"
         /ReviewViewModel.cs                # вид-модель "отзыв"
+        /SubscribeFormViewModel.cs         # вид-модель "подписка"
 /Properties/
     /launchSettings.json                   #
 /Queries/
     /AccomodationQueries.cs                # запросы к таблице "услуги"
+    /CallbackQueries.cs                    # запросы к таблице "обратная связь"
     /IAccomodationQueries.cs               # интерфейс запросов к таблице "услуги"
-    /IReviewQueries.cs                     # запросы к таблице "отзывы"
-    /ReviewQueries.cs                      # интерфейс запросов к таблице "отзывы"
+    /ICallbackQueries.cs                   # интерфейс запросов к таблице "обратная связь"
+    /IReviewQueries.cs                     # интерфейс запросов к таблице "отзывы"
+    /ISubscriberQueries.cs                 # интерфейс запросов к таблице "подписчики"
+    /ReviewQueries.cs                      # запросы к таблице "отзывы"
+    /SubscriberQueries.cs                  # запросы к таблице "подписчики"
 /Services/
     /AccomodationService.cs                # сервис сущности "услуга"
+    /CallbackService.cs                    # сервис сущности "обратная связь"
     /IAccomodationService.cs               # интерфейс сервиса сущности "услуга"
-    /IReviewService.cs                     # сервис сущности "отзыв"
-    /ReviewService.cs                      # интерфейс сервиса сущности "отзыв"
+    /ICallbackService.cs                   # интерфейс сервиса сущности "обратная связь"
+    /IReviewService.cs                     # интерфейс сервиса сущности "отзыв"
+    /ISubscriberService.cs                 # интерфейс сервиса сущности "подписчик"
+    /ReviewService.cs                      # сервис сущности "отзыв"
+    /SubscriberService.cs                  # сервис сущности "подписчик"
 /Views/
     /Home/
         /_About.cshtml                     # частица "о нас"
@@ -106,11 +118,11 @@ dotnet run
     /img/                                  # изображения на сайте
     /js/
     /favicon.ico                           # фавикон
-/.gitignore
+/.gitignore                                #
 /appsettings.Example.json                  # пример настройек приложения
 /appsettings.json                          # настройки приложения
 /Program.cs                                # точка входа программы
-/readme.md
+/readme.md                                 #
 /ResortBase.csproj                         # файл проекта
 /ResortBase.db                             # база данных
 ```

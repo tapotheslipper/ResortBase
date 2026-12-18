@@ -18,10 +18,17 @@ namespace ResortBase
 
             builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")).UseSeeding((context, _) => DbSeed.SeedDb((AppDbContext)context)));
 
+            // Queries
             builder.Services.AddScoped<IAccomodationQueries, AccomodationQueries>();
             builder.Services.AddScoped<IReviewQueries, ReviewQueries>();
+            builder.Services.AddScoped<ICallbackQueries, CallbackQueries>();
+            builder.Services.AddScoped<ISubscriberQueries, SubscriberQueries>();
+
+            // Services
             builder.Services.AddScoped<IAccomodationService, AccomodationService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddScoped<ICallbackService, CallbackService>();
+            builder.Services.AddScoped<ISubscriberService, SubscriberService>();
 
             var app = builder.Build();
 

@@ -1,12 +1,26 @@
+@using System.Text.Json
+@using ResortBase.Models.View
+@{
+    var form = TempData["CallbackForm"] is string json ? JsonSerializer.Deserialize<CallbackFormViewModel>(json) : null;
+}
+
 <section class="callback" id="contacts">
     <h2 class="callback__title">Мы готовы ответить на ваши вопросы</h2>
     <p class="callback__subtitle">Оставьте ваш номер и мы с Ваши свяжемся</p>
-    <form class="callback__form">
-        <input type="text" placeholder="Введите имя">
-        <input type="tel" placeholder="+7(000) 000-00-00">
-        <input type="text" placeholder="Комментарий">
+    @if (TempData["CallbackError"] is string error)
+    {
+        <p class="field-error">@error</p>
+    }
+    @if (TempData["CallbackOk"] is string ok)
+    {
+        <p class="form-ok">@ok</p>
+    }
+    <form class="callback__form" asp-controller="Callback" asp-action="Create" method="post">
+        <input type="text" name="Name" value="@form?.Name" placeholder="Введите имя">
+        <input type="tel" name="Phone" value="@form?.Phone" placeholder="+7(000) 000-00-00">
+        <input type="text" name="Comment" value="@form?.Comment" placeholder="Комментарий">
         <label class="check">
-            <input type="checkbox"> Принимаю Политику Конфиденциальности и даю Согласие на обработку персональных данных
+            <input type="checkbox" name="Consent" value="true"> Принимаю Политику Конфиденциальности и даю Согласие на обработку персональных данных
         </label>
         <button class="btn btn--white" type="submit">Свяжитесь со мной</button>
     </form>
