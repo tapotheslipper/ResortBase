@@ -48,8 +48,10 @@ dotnet run
 
 ```
 /Controllers/
+    /AccomodationController.cs             # контроллер услуг
     /CallbackController.cs                 # контроллер обратной связи
     /HomeController.cs                     # домашний контроллер
+    /PromotionController.cs                # контроллер акций
     /SubscriberController.cs               # контроллер подписок
 /Data/
     /AppDbContext.cs                       # контекст базы данных
@@ -66,9 +68,11 @@ dotnet run
         /User.cs                           # модель для таблицы "пользователи"
     /View/
         /AccomodationCardViewModel.cs      # вид-модель "карточка услуги"
+        /AccomodationDetailsViewModel.cs   # вид-модель "страница услуги"
         /CallbackFormViewModel.cs          # вид-модель "обратная связь"
         /ErrorViewModel.cs                 # вид-модель "ошибка"
         /HomeViewModel.cs                  # вид-модель "домашняя страница"
+        /PromotionViewModel.cs             # вид-модель "карточка акции"
         /ReviewViewModel.cs                # вид-модель "отзыв"
         /SubscribeFormViewModel.cs         # вид-модель "подписка"
 /Properties/
@@ -78,8 +82,10 @@ dotnet run
     /CallbackQueries.cs                    # запросы к таблице "обратная связь"
     /IAccomodationQueries.cs               # интерфейс запросов к таблице "услуги"
     /ICallbackQueries.cs                   # интерфейс запросов к таблице "обратная связь"
+    /IPromotionQueries.cs                  # интерфейс запросов к таблице "акции"
     /IReviewQueries.cs                     # интерфейс запросов к таблице "отзывы"
     /ISubscriberQueries.cs                 # интерфейс запросов к таблице "подписчики"
+    /PromotionQueries.cs                   # запросы к таблице "акции"
     /ReviewQueries.cs                      # запросы к таблице "отзывы"
     /SubscriberQueries.cs                  # запросы к таблице "подписчики"
 /Services/
@@ -87,11 +93,15 @@ dotnet run
     /CallbackService.cs                    # сервис сущности "обратная связь"
     /IAccomodationService.cs               # интерфейс сервиса сущности "услуга"
     /ICallbackService.cs                   # интерфейс сервиса сущности "обратная связь"
+    /IPromotionService.cs                  # интерфейс сервиса сущности "акция"
     /IReviewService.cs                     # интерфейс сервиса сущности "отзыв"
     /ISubscriberService.cs                 # интерфейс сервиса сущности "подписчик"
+    /PromotionService.cs                   # сервис сущности "акция"
     /ReviewService.cs                      # сервис сущности "отзыв"
     /SubscriberService.cs                  # сервис сущности "подписчик"
 /Views/
+    /Accomodation/
+        /Details.cshtml                    # страница "детали услуги"
     /Home/
         /_About.cshtml                     # частица "о нас"
         /_Callback.cshtml                  # частица "обратная связь"
@@ -99,13 +109,15 @@ dotnet run
         /_HowToGet.cshtml                  # частица "как приехать"
         /_Reviews.cshtml                   # частица "отзывы"
         /_Services.cshtml                  # частица "услуги"
-        /Index.cshtml                      # страница "домашняя"
+        /Index.cshtml                      # страница "главная"
         /Privacy.cshtml                    #
+    /Promotion/
+        /Index.cshtml                      # страница "акции"
     /Shared/
         /_Footer.cshtml                    # частица "подвал" для корневого шаблона
         /_Header.cshtml                    # частица "шапка" для корневого шаблона
         /_Layout.cshtml                    # корневой шаблон
-        /_LayoutSeparator.cshtml           # частица "свисающие листьями" для разделения секций и подвала
+        /_LayoutSeparator.cshtml           # частица "свисающие листья" для разделения секций и подвала
         /Error.cshtml                      # страница "ошибка"
     /_ViewImports.cshtml                   # глобальные импорты
     /_ViewStart.cshtml                     # указание на корневой шаблон
@@ -115,6 +127,7 @@ dotnet run
         /forms.css                         # стили форм
         /home.css                          # стили главной страницы
         /layout.css                        # стили разметки
+        /pages.css                         # стили страниц
     /img/                                  # изображения на сайте
     /js/
     /favicon.ico                           # фавикон

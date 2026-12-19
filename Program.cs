@@ -23,12 +23,14 @@ namespace ResortBase
             builder.Services.AddScoped<IReviewQueries, ReviewQueries>();
             builder.Services.AddScoped<ICallbackQueries, CallbackQueries>();
             builder.Services.AddScoped<ISubscriberQueries, SubscriberQueries>();
+            builder.Services.AddScoped<IPromotionQueries, PromotionQueries>();
 
             // Services
             builder.Services.AddScoped<IAccomodationService, AccomodationService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
             builder.Services.AddScoped<ICallbackService, CallbackService>();
             builder.Services.AddScoped<ISubscriberService, SubscriberService>();
+            builder.Services.AddScoped<IPromotionService, PromotionService>();
 
             var app = builder.Build();
 

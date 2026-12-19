@@ -6,10 +6,10 @@
         <div class="service-card">
             <img src="~/img/@a.ImagePath" alt="@a.Name">
             <div class="service-card__body">
-                <h3>@a.Name</h3>
+                <h3>@a.Name (до @a.Capacity чел)</h3>
                 <p>@a.ShortDescription</p>
             </div>
-            <a class="service-card__more" href="#">Подробнее</a>
+            <a class="service-card__more" asp-controller="Accomodation" asp-action="Details" asp-route-id="@a.Id">Подробнее</a>
         </div>
     }
 </section>

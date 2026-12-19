@@ -1,0 +1,26 @@
+@model List<ResortBase.Models.View.PromotionViewModel>
+@{
+    ViewData["Title"] = "Акции";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true">
+}
+
+<section class="page page--promo">
+    <div class="promo-container">
+        <h1 class="promo-title">Акции и специальные<br>предложения</h1>
+        <div class="promo-list">
+            @foreach (var p in Model)
+            {
+                <article class="promo">
+                    <img class="promo__icon" src="/img/@p.ImagePath">
+                    <div class="promo__text">
+                        <h3>@p.Title</h3>
+                        <p>@p.Text</p>
+                        <p><b>Условия:</b> @p.Conditions</p>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

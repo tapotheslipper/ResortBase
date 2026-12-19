@@ -1,0 +1,32 @@
+@model ResortBase.Models.View.AccomodationDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true">
+}
+
+<section class="page page--green page--accom">
+    <div class="accomodation__container">
+        <div class="accomodation__header">
+            <a class="accomodation__back" href="javascript:history.back()">&lt;</a>
+            <h1>@Model.Name (до @Model.Capacity чел)</h1>
+        </div>
+        <div class="details">
+            <div class="details__sidebar">
+                <img class="details__img" src="/img/@Model.ImagePath" alt="@Model.Name">
+
+                <div class="details__meta">
+                    <span>Вместимость: до @Model.Capacity чел</span>
+                    <span class="details__price">Средняя цена: @Model.Price.ToString("N0") Р</span>
+                </div>
+
+                <a class="btn" href="#">Забронировать</a>
+            </div>
+
+            <div class="details__body">
+                @Html.Raw(Model.Description)
+            </div>
+        </div>
+    </div>
+</section>

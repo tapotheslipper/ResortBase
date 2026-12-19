@@ -11,7 +11,7 @@ using ResortBase.Data;
 namespace ResortBase.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261218091436_Initial")]
+    [Migration("20261219033250_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -124,6 +124,9 @@ namespace ResortBase.Migrations
 
                     b.Property<string>("Conditions")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ImagePath")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Text")

@@ -17,8 +17,25 @@ namespace ResortBase.Services
                 Id = a.Id,
                 Name = a.Name,
                 ShortDescription = a.ShortDescription,
+                Capacity = a.Capacity,
                 ImagePath = a.ImagePath
             }).ToList();
+        }
+
+        public async Task<AccomodationDetailsViewModel?> GetDetailsAsync(int id)
+        {
+            var a = await _queries.GetByIdAsync(id);
+            if (a == null) return null;
+
+            return new AccomodationDetailsViewModel
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Description = a.Description,
+                Capacity = a.Capacity,
+                Price = a.Price,
+                ImagePath = a.ImagePath
+            };
         }
     }
 }

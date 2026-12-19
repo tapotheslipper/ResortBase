@@ -1,0 +1,221 @@
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 120px 20px 80px;
+}
+
+.page--text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 700px;
+}
+
+.page--green {
+    max-width: none;
+    background: var(--green);
+    color: #fff;
+    min-height: 70vh;
+}
+
+.page--accom {
+    background: url("/img/accomodation-details-bg.png") center / cover;
+}
+
+.accomodation__container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.accomodation__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.accomodation__back {
+    color: #fff;
+    text-decoration: none;
+    font-size: 32px;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.accomodation__back:hover {
+    opacity: 1;
+}
+
+.accomodation__header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.details__sidebar {
+    width: 340px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.details__img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: #7a9270;
+}
+
+.details__meta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.details__price {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.details__body {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.details__body p {
+    margin: 0;
+}
+
+.details__body ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.details__body li {
+    margin-bottom: 4px;
+}
+
+/* ---------- */
+
+.page--promo {
+    max-width: none;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("/img/promotions-howto-bg.png") center / cover no-repeat;
+}
+
+.promo-container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.promo-title {
+    background: var(--green);
+    color: #fff;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 24px 48px;
+    border-radius: 28px;
+    margin: 0 0 40px;
+}
+
+.promo-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.promo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 32px;
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: var(--text, #1a1a1a);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.promo__icon {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.promo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.promo__text h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.promo__text p {
+    margin: 0;
+}
+
+.promo__conditions {
+    margin-top: 8px !important;
+}
+
+@media (max-width: 768px) {
+    .details__sidebar {
+        width: 100%;
+    }
+
+    .promo-title {
+        font-size: 24px;
+        padding: 20px 24px;
+    }
+
+    .promo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .promo__icon {
+        width: 64px;
+        height: 64px;
+    }
+}
