@@ -49,6 +49,7 @@ dotnet run
 ```
 /Controllers/
     /AccomodationController.cs             # контроллер услуг
+    /AuthController.cs                     # контроллер авторизации и аутентификации
     /CallbackController.cs                 # контроллер обратной связи
     /HomeController.cs                     # домашний контроллер
     /PromotionController.cs                # контроллер акций
@@ -56,6 +57,8 @@ dotnet run
 /Data/
     /AppDbContext.cs                       # контекст базы данных
     /DbSeed.cs                             # сидер базы данных
+/Extensions/                               # утилиты
+    /ClaimsPrincipalExtensions.cs          # расширение для парсинга контекста ClaimPrincipal
 /Migrations/                               # миграции
 /Models/
     /Entities/
@@ -72,7 +75,9 @@ dotnet run
         /CallbackFormViewModel.cs          # вид-модель "обратная связь"
         /ErrorViewModel.cs                 # вид-модель "ошибка"
         /HomeViewModel.cs                  # вид-модель "домашняя страница"
+        /LoginViewModel.cs                 # Вид-модель "аутентификация"
         /PromotionViewModel.cs             # вид-модель "карточка акции"
+        /RegisterViewModel.cs              # вид-модель "регистрация"
         /ReviewViewModel.cs                # вид-модель "отзыв"
         /SubscribeFormViewModel.cs         # вид-модель "подписка"
 /Properties/
@@ -84,14 +89,18 @@ dotnet run
     /ICallbackQueries.cs                   # интерфейс запросов к таблице "обратная связь"
     /IPromotionQueries.cs                  # интерфейс запросов к таблице "акции"
     /IReviewQueries.cs                     # интерфейс запросов к таблице "отзывы"
+    /IUserQueries.cs                       # интерфейс запросов к таблице "пользователи"
     /ISubscriberQueries.cs                 # интерфейс запросов к таблице "подписчики"
     /PromotionQueries.cs                   # запросы к таблице "акции"
     /ReviewQueries.cs                      # запросы к таблице "отзывы"
     /SubscriberQueries.cs                  # запросы к таблице "подписчики"
+    /UserQueries.cs                        # запросы к таблице "пользователи"
 /Services/
     /AccomodationService.cs                # сервис сущности "услуга"
+    /AuthService.cs                        # сервис аутентификации и регистрация сущностей "пользователь"
     /CallbackService.cs                    # сервис сущности "обратная связь"
     /IAccomodationService.cs               # интерфейс сервиса сущности "услуга"
+    /IAuthService.cs                       # интерфейс сервиса аутентификации и регистрации
     /ICallbackService.cs                   # интерфейс сервиса сущности "обратная связь"
     /IPromotionService.cs                  # интерфейс сервиса сущности "акция"
     /IReviewService.cs                     # интерфейс сервиса сущности "отзыв"
@@ -102,6 +111,9 @@ dotnet run
 /Views/
     /Accomodation/
         /Details.cshtml                    # страница "детали услуги"
+    /Auth/
+        /Login.cshtml                      # страница "вход"
+        /Register.cshtml                   # страница "регистрация"
     /Home/
         /_About.cshtml                     # частица "о нас"
         /_Callback.cshtml                  # частица "обратная связь"
@@ -123,6 +135,7 @@ dotnet run
     /_ViewStart.cshtml                     # указание на корневой шаблон
 /wwwroot/
     /css/
+        /account.css                       # стили страниц, связанных с аккаунтом
         /base.css                          # стили общие
         /forms.css                         # стили форм
         /home.css                          # стили главной страницы

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using ResortBase.Data;
 using ResortBase.Queries;
@@ -24,6 +25,7 @@ namespace ResortBase
             builder.Services.AddScoped<ICallbackQueries, CallbackQueries>();
             builder.Services.AddScoped<ISubscriberQueries, SubscriberQueries>();
             builder.Services.AddScoped<IPromotionQueries, PromotionQueries>();
+            builder.Services.AddScoped<IUserQueries, UserQueries>();
 
             // Services
             builder.Services.AddScoped<IAccomodationService, AccomodationService>();
@@ -31,6 +33,10 @@ namespace ResortBase
             builder.Services.AddScoped<ICallbackService, CallbackService>();
             builder.Services.AddScoped<ISubscriberService, SubscriberService>();
             builder.Services.AddScoped<IPromotionService, PromotionService>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
+
+            // Auth cookies
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => options.LoginPath = "/account/login");
 
             var app = builder.Build();
 
@@ -45,6 +51,7 @@ namespace ResortBase
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

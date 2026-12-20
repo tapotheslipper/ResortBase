@@ -1,0 +1,33 @@
+@model ResortBase.Models.View.RegisterViewModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
+}
+
+<section class="auth">
+    <form class="auth__form" asp-action="Register" method="post">
+        <h1>Регистрация</h1>
+
+        <label class="field">ФИО
+            <input type="text" asp-for="FullName">
+            <span asp-validation-for="FullName" class="field-error"></span>
+        </label>
+        <label class="field">Эл. почта
+            <input type="email" asp-for="Email">
+            <span asp-validation-for="Email" class="field-error"></span>
+        </label>
+        <label class="field">Пароль
+            <input type="password" asp-for="Password">
+            <span asp-validation-for="Password" class="field-error"></span>
+        </label>
+        <label class="field">Повторите пароль
+            <input type="password" asp-for="ConfirmPassword">
+            <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+        </label>
+
+        <button class="btn" type="submit">Зарегистрироваться</button>
+        <a asp-action="Login">Уже есть аккаунт? Войти</a>
+    </form>
+</section>

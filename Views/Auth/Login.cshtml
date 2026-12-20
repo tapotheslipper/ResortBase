@@ -1,0 +1,27 @@
+@model ResortBase.Models.View.LoginViewModel
+@{
+    ViewData["Title"] = "Вход";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
+}
+
+<section class="auth">
+    <form class="auth__form" asp-action="Login" method="post">
+        <h1>Войти</h1>
+        <input type="hidden" asp-for="ReturnUrl">
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+        <label class="field">Эл. почта
+            <input type="email" asp-for="Email">
+            <span asp-validation-for="Email" class="field-error"></span>
+        </label>
+        <label class="field">Пароль
+            <input type="password" asp-for="Password">
+            <span asp-validation-for="Password" class="field-error"></span>
+        </label>
+
+        <button class="btn" type="submit">Войти</button>
+        <a asp-action="Register">Нет аккаунта? Зарегистрироваться</a>
+    </form>
+</section>
