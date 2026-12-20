@@ -14,6 +14,8 @@ namespace ResortBase.Queries
 
         public Task<bool> HasOverlapAsync(int accomodationId, DateOnly checkIn, DateOnly checkOut) => _db.Bookings.AnyAsync(b => b.AccomodationId == accomodationId && b.CheckIn < checkOut && checkIn < b.CheckOut);
 
+        public Task<List<Booking>> GetByUserAsync(int userId) => _db.Bookings.AsNoTracking().Include(b => b.Accomodation).Where(b => b.UserId == userId).OrderByDescending(b => b.CheckIn).ToListAsync();
+
         public async Task AddAsync(Booking booking)
         {
             _db.Bookings.Add(booking);

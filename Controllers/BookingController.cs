@@ -32,8 +32,8 @@ namespace ResortBase.Controllers
                 var error = await _service.CreateAsync(User.GetUserId(), form);
                 if (error == null)
                 {
-                    TempData["BookingOk"] = "Бронирование создано.";
-                    return RedirectToAction(nameof(Index));
+                    TempData["HistoryOk"] = "Бронирование создано.";
+                    return RedirectToAction("History", "Profile");
                 }
                 ModelState.AddModelError("", error);
             }

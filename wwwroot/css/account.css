@@ -41,3 +41,76 @@
 .auth__form .field input {
     border: 1px solid #c5c5c5;
 }
+
+/* ---------- */
+
+.profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+}
+
+.profile__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    width: 240px;
+}
+
+.profile__menu .pill {
+    background: var(--green);
+    color: #fff;
+}
+
+.profile__menu .pill:hover {
+    background: var(--mint);
+    color: var(--text);
+}
+
+.pill--button {
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.proifle__content {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.profile__content .field {
+    width: 100%;
+    max-width: 420px;
+}
+
+.proifle__content .field input {
+    border: 1px solid #c5c5c5;
+}
+
+.proifle__content .field-error {
+    color: #b00020;
+}
+
+.profile__content .form-ok {
+    color: var(--green);
+}
+
+.history-item {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 20px;
+    background: #e6e6e6;
+}
+
+.history-item--upcoming {
+    background: var(--mint);
+}

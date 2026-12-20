@@ -1,0 +1,27 @@
+@model ResortBase.Models.View.ProfileBankViewModel
+@{
+    ViewData["Title"] = "Банковские реквизиты";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
+}
+
+<section class="profile">
+    <partial name="_Menu">
+    <form class="profile__content" asp-action="Bank" method="post">
+        <h1>Банковские реквизиты</h1>
+        @if (TempData["ProfileOk"] is string ok)
+        {
+            <p class="form-ok">@ok</p>
+        }
+        <label class="field">Банк
+            <input asp-for="BankName">
+                <span asp-validation-for="BankName" class="field-error"></span>
+        </label>
+        <label class="field">Номер счёта
+            <input asp-for="BankAccount">
+            <span asp-validation-for="BankAccount" class="field-error"></span>
+        </label>
+        <button class="btn" type="submit">Сохранить</button>
+    </form>
+</section>

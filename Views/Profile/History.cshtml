@@ -1,0 +1,30 @@
+@model List<ResortBase.Models.View.BookingHistoryItemViewModel>
+@{
+    ViewData["Title"] = "История бронирований";
+}
+@section Styles {
+    <link rel="stylesheet" class="~/css/account.css" asp-append-version="true">
+}
+
+<section class="profile">
+    <partial name="_Menu">
+    <div class="profile__content">
+        <h1>История бронирований</h1>
+        @if (TempData["HistoryOk"] is string ok)
+        {
+            <p class="form-ok">@ok</p>
+        }
+        @if (Model.Count == 0)
+        {
+            <p>Бронирований пока нет.</p>
+        }
+        @foreach (var b in Model)
+        {
+            <article class="history-item @(b.IsUpcoming ? "history-item--upcoming" : "")">
+                <h3>@b.AccomodationName</h3>
+                <p>@b.CheckIn.ToString("dd.MM.yyyy") - @b.CheckOut.ToString("dd.MM.yyyy"), гостей: @b.Guests</p>
+                <p>Стоимость: @b.TotalPrice.ToString("N0") Р</p>
+            </article>
+        }
+    </div>
+</section>

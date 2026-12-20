@@ -23,8 +23,8 @@
                 <div class="booking__dates">
                     <div>Дата заезда: <b id="checkInText">-</b></div>
                     <div>Дата выезда: <b id="checkOutText">-</b></div>
-                    <input type="hidden" asp-for="CheckIn" id="checkIn" value="@Model.CheckIn?.ToString("yyyy-MM-dd")">
-                    <input type="hidden" asp-for="CheckOut" id="checkOut" value="@Model.CheckOut?.ToString("yyyy-MM-dd")">
+                    <input type="hidden" asp-for="CheckIn" id="checkIn" value="@(Model.CheckIn?.ToString("yyyy-MM-dd"))">
+                    <input type="hidden" asp-for="CheckOut" id="checkOut" value="@(Model.CheckOut?.ToString("yyyy-MM-dd"))">
 
                     <label class="field">Вариант размещения
                         <select asp-for="AccomodationId" id="accomodation" asp-items="@(new SelectList(Model.Accomodations, "Id", "Name"))"></select>

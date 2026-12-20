@@ -36,6 +36,7 @@ namespace ResortBase
             builder.Services.AddScoped<IPromotionService, PromotionService>();
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IBookingService, BookingService>();
+            builder.Services.AddScoped<IProfileService, ProfileService>();
 
             // Auth cookies
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => options.LoginPath = "/account/login");
