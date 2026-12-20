@@ -1,0 +1,44 @@
+@model ResortBase.Models.View.BookingFormViewModel
+@{
+    ViewData["Title"] = "Бронирование";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true">
+}
+
+<section class="booking">
+    <form class="booking__form" asp-action="Create" method="post">
+        <h1>Бронирование</h1>
+
+        <div asp-validation-summary="All" class="field-error"></div>
+        @if (TempData["BookingOk"] is string ok)
+        {
+            <p class="form-ok">@ok</p>
+        }
+
+        <div class="booking__grid">
+            <div class="calendar" id="calendar"></div>
+
+            <div class="booking__side">
+                <div class="booking__dates">
+                    <div>Дата заезда: <b id="checkInText">-</b></div>
+                    <div>Дата выезда: <b id="checkOutText">-</b></div>
+                    <input type="hidden" asp-for="CheckIn" id="checkIn" value="@Model.CheckIn?.ToString("yyyy-MM-dd")">
+                    <input type="hidden" asp-for="CheckOut" id="checkOut" value="@Model.CheckOut?.ToString("yyyy-MM-dd")">
+
+                    <label class="field">Вариант размещения
+                        <select asp-for="AccomodationId" id="accomodation" asp-items="@(new SelectList(Model.Accomodations, "Id", "Name"))"></select>
+                    </label>
+                    <label class="field">Гостей
+                        <input asp-for="Guests" type="number" min="1">
+                    </label>
+                    <button class="btn" type="submit">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

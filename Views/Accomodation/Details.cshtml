@@ -21,7 +21,7 @@
                     <span class="details__price">Средняя цена: @Model.Price.ToString("N0") Р</span>
                 </div>
 
-                <a class="btn" href="#">Забронировать</a>
+                <a class="btn" asp-controller="Booking" asp-action="Index" asp-route-accomodationId="@Model.Id">Забронировать</a>
             </div>
 
             <div class="details__body">

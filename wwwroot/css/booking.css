@@ -1,0 +1,106 @@
+.booking {
+    padding: 50px 20px;
+    background: var(--green);
+    min-height: 80vh;
+}
+
+.booking__form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking__form .field-error {
+    color: #b00020;
+}
+
+.booking__form .form-ok {
+    color: var(--green);
+}
+
+.booking__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.booking__side {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking__form .field input, .booking__form .field select {
+    border: 1px solid #c5c6c5;
+}
+
+/* ---------- */
+
+.calendar {
+    width: 320px;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 20px;
+    background: #fff;
+}
+
+.calendar__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.calendar__head button {
+    border: 0;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.calendar__dow {
+    font-size: 12px;
+    color: #777;
+}
+
+.calendar__day {
+    padding: 6px 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.calendar__day:hover:not(:disabled) {
+    background: var(--mint);
+}
+
+.calendar__day:disabled {
+    color: #bbb;
+    cursor: default;
+}
+
+.calendar__day.is-busy {
+    background: #f1d4d4;
+}
+
+.calendar__day.is-selected {
+    background: var(--green);
+    color: #fff;
+}

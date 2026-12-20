@@ -26,6 +26,7 @@ namespace ResortBase
             builder.Services.AddScoped<ISubscriberQueries, SubscriberQueries>();
             builder.Services.AddScoped<IPromotionQueries, PromotionQueries>();
             builder.Services.AddScoped<IUserQueries, UserQueries>();
+            builder.Services.AddScoped<IBookingQueries, BookingQueries>();
 
             // Services
             builder.Services.AddScoped<IAccomodationService, AccomodationService>();
@@ -34,6 +35,7 @@ namespace ResortBase
             builder.Services.AddScoped<ISubscriberService, SubscriberService>();
             builder.Services.AddScoped<IPromotionService, PromotionService>();
             builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<IBookingService, BookingService>();
 
             // Auth cookies
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => options.LoginPath = "/account/login");
